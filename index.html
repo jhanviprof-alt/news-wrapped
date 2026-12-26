@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News Wrapped</title>
+<meta name="claude:search" content="News Wrapped is a daily news digest with short summaries and source links. Readers pick a topic or country and open a clean reader view. It has a pastel mecha-headset look.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf4ff;--panel:#fff;--ink:#26305c;--pink:#ffb3cc;--blue:#8fd0ff;--yellow:#ffe27a;--red:#ff5d73;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171b33;--panel:#252b4d;--ink:#eef1ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171b33;--panel:#252b4d;--ink:#eef1ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 DotGothic16,monospace,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 16px}
+h1,h2,select,button{font-family:"Pixelify Sans",system-ui,sans-serif}
+header{text-align:center}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);margin:8px 0 0;line-height:1}
+.set{position:relative;width:200px;height:130px;margin:auto}
+.band{position:absolute;inset:28px 30px 20px;border:14px solid var(--panel);outline:3px solid var(--ink);border-bottom:0;border-radius:90px 90px 0 0}
+.cup,.fin{position:absolute;background:var(--ink)}
+.cup{bottom:0;width:58px;height:76px;padding:4px;clip-path:polygon(25% 0,100% 0,100% 75%,75% 100%,0 100%,0 25%)}
+.cup i{display:block;height:100%;clip-path:inherit;background:linear-gradient(var(--panel) 45%,var(--red) 45% 55%,var(--blue) 55%)}
+.l{left:8px}.r{right:8px;transform:scaleX(-1)}
+.fin{top:0;left:94px;width:12px;height:62px;background:var(--yellow);transform-origin:bottom;transform:rotate(-48deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fin+.fin{transform:rotate(48deg)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+label{font:700 1.2rem "Pixelify Sans",sans-serif;align-self:center}
+select{font-size:1.1rem;padding:10px 16px;background:var(--yellow);color:#26305c;border:3px solid #26305c;border-radius:4px 18px}
+article{background:var(--panel);border:3px solid var(--ink);border-radius:4px 24px;padding:16px 20px;margin:14px 0;border-left:14px solid var(--c)}
+h2{margin:0 0 6px;font-size:1.3rem;line-height:1.25}
+small{opacity:.75}
+button{cursor:pointer;background:var(--pink);color:#26305c;border:2px solid #26305c;border-radius:4px 12px;padding:6px 14px;font-size:1rem}
+dialog{max-width:620px;width:92%;background:var(--panel);color:var(--ink);border:3px solid var(--ink);border-radius:6px 28px;padding:28px;font-size:1.1rem}
+dialog::backdrop{background:#171b33bb}
+a{color:inherit;font-weight:700}
+:focus-visible{outline:3px solid var(--red)}
+
+/* y2k cybercore */
+:root,:root[data-theme]{--bg:#0d0b2e;--panel:#1b1850;--ink:#eef4ff;--pink:#ff7ad9;--blue:#6ef3ff;--yellow:#d8ff6e;color-scheme:dark}
+body{background:var(--bg) linear-gradient(#6ef3ff18 1px,transparent 1px) 0 0/100% 28px;}
+body{background-image:linear-gradient(#6ef3ff18 1px,transparent 1px),linear-gradient(90deg,#6ef3ff18 1px,transparent 1px);background-size:28px 28px}
+h1{font-size:clamp(2rem,8vw,3.8rem);background:linear-gradient(#fff,#b9c6ff 45%,#6b6fd1 55%,#ff7ad9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #6ef3ff88)}
+article,dialog{border-color:var(--blue);box-shadow:0 0 18px #6ef3ff44}
+button,select{border-radius:99px;background:linear-gradient(#fff,var(--pink));color:#1b1850}
+.lean{margin:0 0 0 8px;background:linear-gradient(#fff,var(--yellow));font-size:.8rem}
+
+/* pixel crt */
+:root,:root[data-theme]{--bg:#060a1c;--panel:#e4ecff;--ink:#0d1a4d;color-scheme:dark}
+body{color:#e4ecff;background:#060a1c radial-gradient(ellipse at top,#3b5bd0aa,transparent 60%) no-repeat;}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0003 2px 4px)}
+h1{background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:3px 3px #3b5bd0,0 0 18px #9fc0ff}
+article,dialog{color:var(--ink);background:var(--panel);border:3px solid #fff;border-radius:0;box-shadow:0 0 0 3px #3b5bd0,8px 8px 0 3px #1c2a6b,0 0 24px #9fc0ff66}
+article{border-top:22px solid #2442b8;margin:28px 0}
+button,select{border-radius:0;border:2px solid #0d1a4d;background:linear-gradient(#fff,#b8c8f0);color:#0d1a4d;box-shadow:3px 3px #3b5bd0}
+.lean{background:#fff;border-color:#c4202c;color:#c4202c;box-shadow:none}
+.art{display:block;width:min(280px,80%);margin:auto;shape-rendering:crispEdges;filter:drop-shadow(0 0 10px #9fc0ff)}
+input{font:inherit;padding:8px;background:#e4ecff;color:#0d1a4d;border:2px solid #0d1a4d}
+</style></head><body><main>
+<header>
+<svg class="art" id="art" viewBox="0 0 25 11" aria-hidden="true"></svg>
+<h1>News Wrapped</h1>
+<p><span id="when">Saturday, December 26, 2026</span></p>
+<div class="pick"><label for="t">Give me my wrapped on…</label><select id="t"></select><select id="w" aria-label="Time period"></select><input type="date" id="day" aria-label="Pick a day"></div>
+</header>
+<div id="list" aria-live="polite"></div><button id="more">Show more</button>
+<p><small>Labels rate the outlet, not the single article. Blurbs are short, so check the source for the full story.</small></p>
+</main>
+<dialog id="v"><h2 id="vh"></h2><div id="vp"></div><p><small>Broad tendencies; members differ. Outlet ratings: AllSides, US left–right scale.</small></p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="d"><h2 id="dh"></h2><p id="dp"></p><p><a id="da" target="_blank" rel="noopener">Read at the source</a></p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const Y="https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-26th-",
+S="https://yadvaljournal.substack.com/p/december-26-2026-daily-newsletter";
+const N=[
+["Russia strikes Kyiv as Christmas truce ends","World,Politics,Ukraine,Russia","A brief US-brokered ceasefire expired and Russia hit Kyiv with missiles and drones early Saturday. CNBC, as cited in this roundup, reported one person killed and 13 wounded. Water was cut in parts of the city.",S,"Yadval Journal roundup"],
+["Trump weighs military action on Cuba","Politics,United States,Cuba","The president said he is reviewing whether action is needed. A US warship was filmed off Cuba, and lawmakers from both parties warned against using force.","https://aroundprague.cz/en/news/us/trump-news-today-december-26-2026-cuba-warship-sighting-lawmakers-warnings-on","Around Prague"],
+["Drone attack targets US base in Kuwait","World,United States,Middle East","The Iraqi militia Kataib Hezbollah, backed by Iran, claimed the attack and called it retaliation for US strikes in Iraq.",S,"Yadval Journal roundup"],
+["Boko Haram attack kills Chadian soldiers","World,Africa","Chad’s army said 56 soldiers died and 145 were wounded. Some 200 militants were also reported killed.","https://www.usnews.com/news/world","US News"],
+["Pope’s Christmas message","World","Pope Leo XIV prayed for children caught in conflicts, including in Ukraine, Gaza and Sudan.",S,"Yadval Journal roundup"],
+["China warns over US chip bill","Politics,Business,China,United States","China threatened to retaliate over an AI chip export bill.",Y+"060032060.html","Yahoo News bulletin"],
+["A million Trump Accounts claimed in a day","Business,United States","The Treasury reported the figure after Elon Musk and SpaceX contributed shares.","https://aroundprague.cz/en/news/us/trump-news-today-december-26-2026-cuba-warship-sighting-lawmakers-warnings-on","Around Prague"],
+["Holiday markets: a quiet, mixed Friday","Business,China,Japan","Tokyo and Shanghai slipped on Christmas Day while many markets, including the US and Europe, were closed.","https://english.aawsat.com/node/5356730","Asharq Al-Awsat"],
+["Armani Foundation plans stake sale","Fashion,Business","Announced earlier in December: a combined 15% of Armani is set to go to L’Oréal, EssilorLuxottica and Armani family members.","https://www.glossy.co/fashion/luxury/biggest-fashion-luxury-business-stories-2026/","Glossy"],
+["Saudi fashion’s economic weight","Fashion,Business,Saudi Arabia","From December 23: the Saudi Fashion Commission said fashion and beauty made up about 2.7% of GDP in 2025.","https://english.aawsat.com/fashion/5355980-fashion-commission-fashion-beauty-industry-contributed-27-saudi-gdp-2025","Asharq Al-Awsat"]
+];
+const C=["#ff5d73","#8fd0ff","#ffe27a","#ffb3cc"];
+
+const L={"BBC":["Center","UK"],"NYT":["Lean left","US"],"NPR":["Lean left","US"],"Fox News":["Right","US"],"The Guardian":["Left","UK"],"US News":["Not rated","US"]};
+const I={US:{Left:"Democrats, broadly: a larger government role in health care and the safety net, abortion rights, climate action, higher taxes on top earners.",Center:"Mixes positions from both Democrats and Republicans, favoring compromise and incremental change.",Right:"Republicans, broadly: lower taxes, less regulation, tighter immigration, strong defense, more domestic energy, socially conservative positions."},
+UK:{Left:"Labour and the Greens, broadly: stronger public services and workers’ rights, and climate action. The Greens go further than Labour on redistribution.",Center:"Liberal Democrats are usually placed here: civil liberties, electoral reform, closer EU ties, investment in health and care.",Right:"Conservatives and Reform UK, broadly: lower taxes, tighter immigration, tougher sentencing, and scaling back Net Zero. Reform goes further on immigration."}};
+function ideals(c,r){const k=r.includes("eft")?"Left":r.includes("ight")?"Right":"Center";vh.textContent=c+" politics: "+r;vp.replaceChildren(...["Left","Center","Right"].map(x=>{const p=document.createElement("p");p.textContent=x+(x==k?" (this outlet’s side)":"")+": "+I[c][x];return p}));v.showModal()}
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const G={"Americas": ["United States", "Canada", "Mexico", "Brazil", "Argentina", "Cuba", "Venezuela", "Colombia"], "Europe": ["United Kingdom", "France", "Germany", "Italy", "Spain", "Poland", "Ukraine", "Russia"], "Asia and Pacific": ["China", "Japan", "South Korea", "India", "Pakistan", "Bangladesh", "Indonesia", "Philippines", "Australia"], "Middle East": ["Israel", "Gaza and West Bank", "Iran", "Iraq", "Syria", "Saudi Arabia", "Turkey"], "Africa": ["Nigeria", "South Africa", "Egypt", "Kenya", "Ethiopia", "Sudan", "Congo"]};
+let items=N,max=40;const date=n=>n[6]||"2026-12-26";
+function show(){
+const last=items.map(date).sort().pop(),back=d=>new Date(Date.parse(last)-d*864e5).toISOString().slice(0,10),p=w.value;
+const found=items.filter(n=>(t.value=="Everything"||n[1].split(",").includes(t.value))&&(day.value?date(n)==day.value:p=="all"||(p.length==7?date(n).startsWith(p):date(n)>=back(+p))));
+more.hidden=found.length<=max;
+list.replaceChildren(...found.slice(0,max).map((n,i)=>{
+const a=el("article",""),m=el("small",date(n)+" from "+n[4]),b=el("button","Open reader view");
+const r=L[n[4]];if(r&&r[0]!="Not rated"){const q=el("button",r[0]+" ("+r[1]+")");q.className="lean";q.onclick=()=>ideals(r[1],r[0]);m.append(q)}
+a.append(el("h2",n[0]),el("p",n[2]),m,el("br",""),b);
+b.onclick=()=>{dh.textContent=n[0];dp.textContent=n[2];da.href=/^https?:/.test(n[3])?n[3]:"#";da.textContent="Read at "+n[4];d.showModal()};return a}));
+if(!found.length)list.append(el("p","No stories saved for this pick yet. Try another time period."))}
+function menu(){
+const oldT=t.value,oldW=w.value;t.replaceChildren(new Option("Everything"));
+for(const [name,a] of Object.entries({Topics:["World","Politics","Business","Startups","Marketing","Fashion"],...G})){const g=document.createElement("optgroup");g.label=name;a.forEach(x=>g.append(new Option(x)));t.append(g)}
+w.replaceChildren(new Option("Latest day","0"),new Option("Past 7 days","6"),new Option("Past 30 days","29"),new Option("All saved","all"));
+[...new Set(items.map(n=>date(n).slice(0,7)))].sort().reverse().forEach(m=>w.add(new Option(new Date(m+"-15").toLocaleDateString("en-US",{month:"long",year:"numeric"}),m)));
+t.value=oldT||"Everything";w.value=oldW||"0";show()}
+const reset=()=>{max=40;show()};
+t.onchange=reset;w.onchange=()=>{day.value="";reset()};day.onchange=reset;more.onclick=()=>{max+=40;show()};
+w.value="";menu();
+fetch("data.json").then(r=>r.json()).then(j=>{items=j.items;when.textContent="Updated "+j.date;menu()}).catch(()=>{});
+
+// original pixel art: winged heart with a tiny screen
+["ww.......................","wwww...................ww","wwwwww...ss.....ss...wwww",".wwwwwwwsbbs...sbbswwwwww","..wwwwwsbwbbs.sbbbbswwww.","....wwwsbbgggggggbbswww..","......wsbbgGGGGGgbbsw....","........sbgGGGGGgbs......",".........sbgggggbs.......","..........sbbbbbs........","............sss.........."].forEach((row,y)=>[...row].forEach((c,x)=>{if(c==".")return;const r=document.createElementNS("http://www.w3.org/2000/svg","rect");for(const[k,v]of Object.entries({x,y,width:1,height:1,fill:{w:"#fff",s:"#aab6d6",b:"#4f6fe0",g:"#1c2a6b",G:"#b9f5d0"}[c]}))r.setAttribute(k,v);art.append(r)}));
+</script></body></html>
