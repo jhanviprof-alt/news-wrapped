@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>News Wrapped</title>
 <meta name="claude:search" content="News Wrapped is a daily news digest with short summaries and source links. Readers pick a topic or country and open a clean reader view. It has a pastel mecha-headset look.">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DotGothic16&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eaf4ff;--panel:#fff;--ink:#26305c;--pink:#ffb3cc;--blue:#8fd0ff;--yellow:#ffe27a;--red:#ff5d73;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171b33;--panel:#252b4d;--ink:#eef1ff;color-scheme:dark}}
@@ -54,6 +54,15 @@ button,select{border-radius:0;border:2px solid #0d1a4d;background:linear-gradien
 .lean{background:#fff;border-color:#c4202c;color:#c4202c;box-shadow:none}
 .art{display:block;width:min(280px,80%);margin:auto;shape-rendering:crispEdges;filter:drop-shadow(0 0 10px #9fc0ff)}
 input{font:inherit;padding:8px;background:#e4ecff;color:#0d1a4d;border:2px solid #0d1a4d}
+/* readability */
+body{font:18px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
+body::after{display:none}
+main{max-width:720px}
+h2{font:700 1.3rem/1.35 "Atkinson Hyperlegible",system-ui,sans-serif}
+article{padding:18px 22px}
+article p{margin:8px 0 12px}
+small{opacity:1;font-size:.9rem}
+input,select{font-size:1rem}
 </style></head><body><main>
 <header>
 <svg class="art" id="art" viewBox="0 0 25 11" aria-hidden="true"></svg>
