@@ -40,9 +40,10 @@ PLACES={k:v for g in json.loads(r'''{"Americas": {"United States": "\\bU\\.?S\\.
 # one-time backfill of the last 90 days from The Guardian
 key=os.environ.get("GUARDIAN_KEY")
 today=datetime.date.today()
-try: have=[n[6] for n in json.load(open("data.json"))["items"]]
-except FileNotFoundError: have=[]
-if key and (not have or min(have)>(today-datetime.timedelta(days=45)).isoformat()):
+try: have={n[6] for n in json.load(open("data.json"))["items"] if n[4]=="The Guardian"}
+except FileNotFoundError: have=set()
+print("Guardian key found:",bool(key),"| days of Guardian stories saved:",len(have))
+if key and len(have)<60:
     for back in range(1,91):
         d=(today-datetime.timedelta(days=back)).isoformat()
         try:

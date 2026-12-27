@@ -74,14 +74,21 @@ article{border-top:0;padding-top:0}
 .bar{display:flex;flex-wrap:wrap;gap:6px;background:#2442b8;margin:0 -22px 12px;padding:5px 8px}
 .bar button{font-size:.8rem;padding:0 8px;box-shadow:none}
 label,header p,small,button{font-family:"Pixelify Sans",monospace}
+select,option,optgroup{color-scheme:light;background:#fff;color:#0d1a4d}
+.bar .x{margin-left:auto;background:#e4ecff;color:#0d1a4d;border:2px solid;border-color:#fff #1c2a6b #1c2a6b #fff;box-shadow:0 0 8px #6ef3ff;font-weight:700}
+.bar button+.x{margin-left:auto}
+#d,#v{position:fixed}
+.close{position:absolute;top:6px;right:6px;padding:0 9px}
+#undo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;font-size:1.1rem}
+#undo[hidden]{display:none}
 </style></head><body><main>
 <header>
 <svg class="art" id="art" viewBox="0 0 25 11" aria-hidden="true"></svg>
 <h1>News Wrapped</h1>
 <p><span id="when">Saturday, December 26, 2026</span></p>
-<div class="pick"><label for="t">Give me my wrapped on…</label><select id="t"></select><select id="w" aria-label="Time period"></select><input type="date" id="day" aria-label="Pick a day"></div>
+<div class="pick"><label for="t">Give me my wrapped on…</label><select id="t"></select><select id="w" aria-label="Time period"></select><select id="src" aria-label="News source"></select><input type="date" id="day" aria-label="Pick a day"></div>
 </header>
-<div id="list" aria-live="polite"></div><button id="more">Show more</button>
+<div id="list" aria-live="polite"></div><button id="undo" hidden>↶ Undo</button><button id="more">Show more</button>
 <p><small>Labels rate the outlet, not the single article. Blurbs are short, so check the source for the full story.</small></p>
 </main>
 <dialog id="v"><h2 id="vh"></h2><div id="vp"></div><p><small>Broad tendencies; members differ. Outlet ratings: AllSides, US left–right scale.</small></p><form method="dialog"><button>Close</button></form></dialog>
@@ -109,16 +116,21 @@ UK:{Left:"Labour and the Greens, broadly: stronger public services and workers�
 function ideals(c,r){const k=r.includes("eft")?"Left":r.includes("ight")?"Right":"Center";vh.textContent=c+" politics: "+r;vp.replaceChildren(...["Left","Center","Right"].map(x=>{const p=document.createElement("p");p.textContent=x+(x==k?" (this outlet’s side)":"")+": "+I[c][x];return p}));v.showModal()}
 const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
 const G={"Americas": ["United States", "Canada", "Mexico", "Brazil", "Argentina", "Cuba", "Venezuela", "Colombia"], "Europe": ["United Kingdom", "France", "Germany", "Italy", "Spain", "Poland", "Ukraine", "Russia"], "Asia and Pacific": ["China", "Japan", "South Korea", "India", "Pakistan", "Bangladesh", "Indonesia", "Philippines", "Australia"], "Middle East": ["Israel", "Gaza and West Bank", "Iran", "Iraq", "Syria", "Saudi Arabia", "Turkey"], "Africa": ["Nigeria", "South Africa", "Egypt", "Kenya", "Ethiopia", "Sudan", "Congo"]};
-let items=N,max=40;const date=n=>n[6]||"2026-12-26";
+let items=N,max=40,gone=[];const date=n=>n[6]||"2026-12-26";
+function brief(text){
+const parts=text.replace(/(Continue reading|Read more|Read full|The post .* appeared first).*$/i,"").trim().split(/(?<=[.!?]["’”]?)(?<!\b[A-Z]\.)\s+(?=[A-Z"“])/);
+if(parts.length>1&&/(\.\.\.|…)$/.test(parts[parts.length-1]))parts.pop();
+let out=parts.shift()||"";if(out.length<70&&parts.length&&(out+parts[0]).length<180)out+=" "+parts[0];return out}
 function show(){
+gone=[];undo.hidden=true;
 const last=items.map(date).sort().pop(),back=d=>new Date(Date.parse(last)-d*864e5).toISOString().slice(0,10),p=w.value;
-const found=items.filter(n=>(t.value=="Everything"||n[1].split(",").includes(t.value))&&(day.value?date(n)==day.value:p=="all"||(p.length==7?date(n).startsWith(p):date(n)>=back(+p))));
+const found=items.filter(n=>(!src.value||n[4]==src.value)&&(t.value=="Everything"||n[1].split(",").includes(t.value))&&(day.value?date(n)==day.value:p=="all"||(p.length==7?date(n).startsWith(p):date(n)>=back(+p))));
 more.hidden=found.length<=max;
 list.replaceChildren(...found.slice(0,max).map((n,i)=>{
-const a=el("article",""),m=el("small",date(n)+" from "+n[4]),b=el("button","Open reader view");
+const a=el("article","");a.dataset.u=n[3]+n[0];const m=el("small",date(n)+" from "+n[4]),b=el("button","Tell me more");
 const r=L[n[4]];if(r&&r[0]!="Not rated"){const q=el("button",r[0]+" ("+r[1]+")");q.className="lean";q.onclick=()=>ideals(r[1],r[0]);m.append(q)}
-const bar=el("div","");bar.className="bar";n[1].split(",").forEach(x=>{const c=el("button",x);c.onclick=()=>{t.value=x;reset();t.scrollIntoView({block:"center"})};bar.append(c)});
-a.append(bar,el("h2",n[0]),el("p",n[2]),m,el("br",""),b);
+const bar=el("div","");bar.className="bar";n[1].split(",").forEach(x=>{const c=el("button",x);c.onclick=()=>{t.value=x;reset();t.scrollIntoView({block:"center"})};bar.append(c)});const x=el("button","✕");x.className="x";x.setAttribute("aria-label","Hide this story");x.onclick=()=>{a.hidden=true;gone.push(a);undo.hidden=false};bar.append(x);
+a.append(bar,el("h2",n[0]),el("p",brief(n[2])),m,el("br",""),b);
 b.onclick=()=>{dh.textContent=n[0];dp.textContent=n[2];da.href=/^https?:/.test(n[3])?n[3]:"#";da.textContent="Read at "+n[4];d.showModal()};return a}));
 if(!found.length)list.append(el("p","No stories saved for this pick yet. Try another time period."))}
 function menu(){
@@ -126,12 +138,16 @@ const oldT=t.value,oldW=w.value;t.replaceChildren(new Option("Everything"));
 for(const [name,a] of Object.entries({Topics:["World","Politics","Business","Startups","Marketing","Fashion"],...G})){const g=document.createElement("optgroup");g.label=name;a.forEach(x=>g.append(new Option(x)));t.append(g)}
 w.replaceChildren(new Option("Latest day","0"),new Option("Past 7 days","6"),new Option("Past 30 days","29"),new Option("All saved","all"));
 [...new Set(items.map(n=>date(n).slice(0,7)))].sort().reverse().forEach(m=>w.add(new Option(new Date(m+"-15").toLocaleDateString("en-US",{month:"long",year:"numeric"}),m)));
+const oldS=src.value;src.replaceChildren(new Option("All sources",""),...[...new Set(items.map(n=>n[4]))].sort().map(x=>new Option(x,x)));src.value=oldS;
 t.value=oldT||"Everything";w.value=oldW||"0";show()}
 const reset=()=>{max=40;show()};
-t.onchange=reset;w.onchange=()=>{day.value="";reset()};day.onchange=reset;more.onclick=()=>{max+=40;show()};
+t.onchange=reset;src.onchange=reset;w.onchange=()=>{day.value="";reset()};day.onchange=reset;more.onclick=()=>{const ids=new Set(gone.map(a=>a.dataset.u));max+=40;show();[...list.children].forEach(a=>{if(ids.has(a.dataset.u)){a.hidden=true;gone.push(a)}});undo.hidden=!gone.length};
 w.value="";menu();
 fetch("data.json").then(r=>r.json()).then(j=>{items=j.items;when.textContent="Updated "+j.date;menu()}).catch(()=>{});
 
 // original pixel art: winged heart with a tiny screen
 ["ww.......................","wwww...................ww","wwwwww...ss.....ss...wwww",".wwwwwwwsbbs...sbbswwwwww","..wwwwwsbwbbs.sbbbbswwww.","....wwwsbbgggggggbbswww..","......wsbbgGGGGGgbbsw....","........sbgGGGGGgbs......",".........sbgggggbs.......","..........sbbbbbs........","............sss.........."].forEach((row,y)=>[...row].forEach((c,x)=>{if(c==".")return;const r=document.createElementNS("http://www.w3.org/2000/svg","rect");for(const[k,v]of Object.entries({x,y,width:1,height:1,fill:{w:"#fff",s:"#aab6d6",b:"#4f6fe0",g:"#1c2a6b",G:"#b9f5d0"}[c]}))r.setAttribute(k,v);art.append(r)}));
+
+undo.onclick=()=>{const a=gone.pop();if(a)a.hidden=false;undo.hidden=!gone.length};
+for(const box of [d,v]){const x=el("button","✕");x.className="close";x.setAttribute("aria-label","Close");x.onclick=()=>box.close();box.append(x)}
 </script></body></html>
