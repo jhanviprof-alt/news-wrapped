@@ -13,6 +13,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install requests feedparser
       - run: python build.py
+        env: {GUARDIAN_KEY: "${{ secrets.GUARDIAN_KEY }}"}
       - run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
