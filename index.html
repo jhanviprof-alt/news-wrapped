@@ -70,7 +70,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-l
 h1{background:linear-gradient(#fff 40%,#9fc0ff 55%,#ff9be6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(3px 3px #2442b8) drop-shadow(0 0 14px #9fc0ff)}
 article,dialog{background:linear-gradient(135deg,#fff,#dbe6ff 55%,#eee0ff);box-shadow:0 0 0 3px #3b5bd0,8px 8px 0 3px #1c2a6b,0 0 28px #6ef3ff77}
 article{position:relative}
-article::before{content:"\2726 story.exe";position:absolute;top:-22px;left:8px;color:#fff;font:14px/20px "Pixelify Sans",monospace}
+article{border-top:0;padding-top:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;background:#2442b8;margin:0 -22px 12px;padding:5px 8px}
+.bar button{font-size:.8rem;padding:0 8px;box-shadow:none}
 label,header p,small,button{font-family:"Pixelify Sans",monospace}
 </style></head><body><main>
 <header>
@@ -101,7 +103,7 @@ const N=[
 ];
 const C=["#ff5d73","#8fd0ff","#ffe27a","#ffb3cc"];
 
-const L={"BBC":["Center","UK"],"NYT":["Lean left","US"],"NPR":["Lean left","US"],"Fox News":["Right","US"],"The Guardian":["Left","UK"],"US News":["Not rated","US"]};
+const L={"New York Post":["Right","US"],"Washington Times":["Lean right","US"],"CBS News":["Lean left","US"],"Sky News":["Lean left","UK"],"BBC":["Center","UK"],"NYT":["Lean left","US"],"NPR":["Lean left","US"],"Fox News":["Right","US"],"The Guardian":["Left","UK"],"US News":["Not rated","US"]};
 const I={US:{Left:"Democrats, broadly: a larger government role in health care and the safety net, abortion rights, climate action, higher taxes on top earners.",Center:"Mixes positions from both Democrats and Republicans, favoring compromise and incremental change.",Right:"Republicans, broadly: lower taxes, less regulation, tighter immigration, strong defense, more domestic energy, socially conservative positions."},
 UK:{Left:"Labour and the Greens, broadly: stronger public services and workers’ rights, and climate action. The Greens go further than Labour on redistribution.",Center:"Liberal Democrats are usually placed here: civil liberties, electoral reform, closer EU ties, investment in health and care.",Right:"Conservatives and Reform UK, broadly: lower taxes, tighter immigration, tougher sentencing, and scaling back Net Zero. Reform goes further on immigration."}};
 function ideals(c,r){const k=r.includes("eft")?"Left":r.includes("ight")?"Right":"Center";vh.textContent=c+" politics: "+r;vp.replaceChildren(...["Left","Center","Right"].map(x=>{const p=document.createElement("p");p.textContent=x+(x==k?" (this outlet’s side)":"")+": "+I[c][x];return p}));v.showModal()}
@@ -115,7 +117,8 @@ more.hidden=found.length<=max;
 list.replaceChildren(...found.slice(0,max).map((n,i)=>{
 const a=el("article",""),m=el("small",date(n)+" from "+n[4]),b=el("button","Open reader view");
 const r=L[n[4]];if(r&&r[0]!="Not rated"){const q=el("button",r[0]+" ("+r[1]+")");q.className="lean";q.onclick=()=>ideals(r[1],r[0]);m.append(q)}
-a.append(el("h2",n[0]),el("p",n[2]),m,el("br",""),b);
+const bar=el("div","");bar.className="bar";n[1].split(",").forEach(x=>{const c=el("button",x);c.onclick=()=>{t.value=x;reset();t.scrollIntoView({block:"center"})};bar.append(c)});
+a.append(bar,el("h2",n[0]),el("p",n[2]),m,el("br",""),b);
 b.onclick=()=>{dh.textContent=n[0];dp.textContent=n[2];da.href=/^https?:/.test(n[3])?n[3]:"#";da.textContent="Read at "+n[4];d.showModal()};return a}));
 if(!found.length)list.append(el("p","No stories saved for this pick yet. Try another time period."))}
 function menu(){
